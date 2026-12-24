@@ -9,7 +9,13 @@ pipeline {
             }
         }
 
-        stage('Run Docker Container') {
+        stage('Stop Old Container') {
+            steps {
+                bat 'docker rm -f jen-html || exit /b 0'
+            }
+        }
+
+        stage('Run New Container') {
             steps {
                 bat 'docker run -d -p 8081:80 --name jen-html jen-html:latest'
             }
